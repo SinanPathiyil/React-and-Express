@@ -5,13 +5,18 @@ const loginhelper = require('./dbhlper/loginhelper');
 const authValidator = require("./validaotr/auth")
 const taskhelper = require('./task/taskassign');
 const {pool, checkConnection} = require('./db');
+const cors = require('cors');
 
+
+app.use(cors());
+app.use(express.json());
+// app.use(cors({ origin: 'http://localhost:3000', credentials: true }))
 
 
 app.use(express.urlencoded({ extended: true })) // <-- Add this line
 
 app.get('/', (req, res) => {
-  res.send('Hello World!')
+  res.json({message:'Hello World!'})
 })
 
 app.get('/sinan', (req, res) => {
@@ -80,9 +85,7 @@ app.post('/add-task', async (req, res) => {
   } else {
     res.status(500).send(result.message);
   }
-});
-
-
+})
 
 app.get('/tasks/:username', async (req, res) => {
   const { username } = req.params;
@@ -92,9 +95,7 @@ app.get('/tasks/:username', async (req, res) => {
   } else {
     res.status(500).send(result.message);
   }
-});
-
-
+})
 
 
 app.put('/tasks/:id', async (req, res) => {
